@@ -45,13 +45,14 @@ Selamat datang di dokumentasi resmi **Bengkel Koding Web V2**!
 
 - [User Story Map](project-planning-User-Story-Map) - User stories dan flow sistem
 - [Requirement Specification](Requirement-Specification) - Spesifikasi kebutuhan sistem
+<!--
 
 ### 📄 Technical Documents
 
 - [Software Vision](software-vision) - Dokumen visi lengkap
 - [Technical Architectures](technical-architectures) - Detail arsitektur sistem
 - [Database Schema](database-schema) - ERD dan skema database
-- [SRS - Software Requirement Specification](srs) - Spesifikasi kebutuhan lengkap
+- [SRS - Software Requirement Specification](srs) - Spesifikasi kebutuhan lengkap -->
 
 ### 🗂️ Wiki Structure
 
