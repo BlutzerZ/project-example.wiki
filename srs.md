@@ -907,7 +907,7 @@ Priority breakdown:
 - Medium: 15 stories
 - Low: 5 stories
 
-See [User Story Map](project-planning-User-Story-Map.md) untuk detail.
+See [User Story Map](project-planning-User-Story-Map untuk detail.
 
 ### Appendix B: Technical Stack Summary
 
@@ -947,7 +947,7 @@ Primary entities:
 - Learning_Path, Learning_Path_Item, Token
 - Certificate
 
-See [Database Schema](database-schema.md) untuk detail.
+See [Database Schema](database-schema untuk detail.
 
 ### Appendix E: Glossary
 
@@ -976,4 +976,4 @@ Refer to Section 1.3 untuk definitions.
 
 ---
 
-[← Back: Database Schema](database-schema.md) | [Back to Home →](Home.md)
+[← Back: Database Schema](database-schema | [Back to Home →](Home

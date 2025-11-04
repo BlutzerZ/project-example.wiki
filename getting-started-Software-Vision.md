@@ -171,4 +171,4 @@
 
 ---
 
-[← Back to Home](Home.md) | [Next: Technical Architectures →](getting-started-Technical-Architectures.md)
+[← Back to Home](Home | [Next: Technical Architectures →](getting-started-Technical-Architectures

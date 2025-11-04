@@ -636,4 +636,4 @@ Dokumen ini menjelaskan spesifikasi kebutuhan fungsional dan non-fungsional untu
 
 ---
 
-[← Back: User Story Map](project-planning-User-Story-Map.md) | [Next: Software Vision (Full) →](software-vision.md)
+[← Back: User Story Map](project-planning-User-Story-Map | [Next: Software Vision (Full) →](software-vision

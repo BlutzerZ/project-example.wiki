@@ -630,4 +630,4 @@ GROUP BY c.id;
 
 ---
 
-[← Back: Technical Architectures](getting-started-Technical-Architectures.md) | [Next: Coding Standards →](development-guide-Django-HTMX-Coding-Standards.md)
+[← Back: Technical Architectures](getting-started-Technical-Architectures | [Next: Coding Standards →](development-guide-Django-HTMX-Coding-Standards

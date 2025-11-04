@@ -472,4 +472,4 @@ For each user story:
 
 ---
 
-[← Back: UI/UX Standards](development-guide-UI-UX-Standards.md) | [Next: Requirement Specification →](Requirement-Specification.md)
+[← Back: UI/UX Standards](development-guide-UI-UX-Standards | [Next: Requirement Specification →](Requirement-Specification

@@ -41,22 +41,22 @@ Dokumentasi teknis detail untuk referensi mendalam.
 
 ### Untuk Developer Baru:
 
-1. Mulai dengan [Home](Home.md) untuk overview proyek
-2. Baca [Software Vision](getting-started-Software-Vision.md) untuk memahami tujuan
-3. Pelajari [Technical Architectures](getting-started-Technical-Architectures.md)
-4. Setup environment mengikuti panduan di [Coding Standards](development-guide-Django-HTMX-Coding-Standards.md)
+1. Mulai dengan [Home](Home untuk overview proyek
+2. Baca [Software Vision](getting-started-Software-Vision untuk memahami tujuan
+3. Pelajari [Technical Architectures](getting-started-Technical-Architectures
+4. Setup environment mengikuti panduan di [Coding Standards](development-guide-Django-HTMX-Coding-Standards
 
 ### Untuk Developer yang Sudah Familiar:
 
 1. Gunakan sidebar untuk navigasi cepat ke bagian yang dibutuhkan
-2. Referensi [Database Schema](development-guide-Database-Schema.md) saat bekerja dengan data
-3. Ikuti [Coding Standards](development-guide-Django-HTMX-Coding-Standards.md) untuk konsistensi kode
+2. Referensi [Database Schema](development-guide-Database-Schema saat bekerja dengan data
+3. Ikuti [Coding Standards](development-guide-Django-HTMX-Coding-Standards untuk konsistensi kode
 
 ### Untuk Product Manager / Stakeholder:
 
-1. Review [User Story Map](project-planning-User-Story-Map.md) untuk melihat feature flow
-2. Cek [Requirement Specification](Requirement-Specification.md) untuk tracking requirements
-3. Lihat [SRS](srs.md) untuk dokumentasi lengkap
+1. Review [User Story Map](project-planning-User-Story-Map untuk melihat feature flow
+2. Cek [Requirement Specification](Requirement-Specification untuk tracking requirements
+3. Lihat [SRS](srs untuk dokumentasi lengkap
 
 ---
 
@@ -74,7 +74,7 @@ Dokumentasi teknis detail untuk referensi mendalam.
 Gunakan relative links untuk navigasi antar dokumen:
 
 ```markdown
-[Lihat Arsitektur](technical-architectures.md)
+[Lihat Arsitektur](technical-architectures
 [Database Schema](development-guide-Database-Schema.md#user-table)
 ```
 
