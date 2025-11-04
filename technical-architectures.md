@@ -923,4 +923,4 @@ graph LR
 
 ---
 
-[← Back: Software Vision](software-vision | [Next: Database Schema (Full) →](database-schema
+[← Back: Software Vision](software-vision.md) | [Next: Database Schema (Full) →](database-schema.md)

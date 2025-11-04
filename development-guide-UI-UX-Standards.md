@@ -694,4 +694,4 @@ import Image from "next/image";
 
 ---
 
-[← Back: Coding Standards](development-guide-Django-HTMX-Coding-Standards | [Next: User Story Map →](project-planning-User-Story-Map
+[← Back: Coding Standards](development-guide-Django-HTMX-Coding-Standards.md) | [Next: User Story Map →](project-planning-User-Story-Map.md)

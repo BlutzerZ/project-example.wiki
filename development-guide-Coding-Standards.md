@@ -622,4 +622,4 @@ export const fetchUser = async (userId: number): Promise<User> => {
 
 ---
 
-[← Back: Database Schema](development-guide-Database-Schema | [Next: UI/UX Standards →](development-guide-UI-UX-Standards
+[← Back: Database Schema](development-guide-Database-Schema.md) | [Next: UI/UX Standards →](development-guide-UI-UX-Standards.md)

@@ -423,4 +423,4 @@ try {
 
 ---
 
-[← Back: Software Vision](getting-started-Software-Vision | [Next: Database Schema →](development-guide-Database-Schema
+[← Back: Software Vision](getting-started-Software-Vision.md) | [Next: Database Schema →](development-guide-Database-Schema.md)
