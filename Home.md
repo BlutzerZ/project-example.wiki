@@ -37,7 +37,8 @@ Selamat datang di dokumentasi resmi **Bengkel Koding Web V2**!
 
 ### 💻 Development Guide
 
-- [Database Schema](development-guide-Database-Schema) - Struktur database dan relasi
+<!-- - [Database Schema](development-guide-Database-Schema) - Struktur database dan relasi -->
+
 - [Next.js TypeScript Coding Standards](development-guide-Coding-Standards) - Panduan coding dan best practices
 - [UI/UX Standards](development-guide-UI-UX-Standards) - Standar desain dan user experience
 
