@@ -2,39 +2,39 @@
 
 ### 🏠 Beranda
 
-- [Home](Home.md)
-- [Wiki Structure](Wiki-Structure.md)
+- [Home](Home)
+- [Wiki Structure](Wiki-Structure)
 
 ---
 
 ### 🏁 Getting Started
 
-- [Software Vision](getting-started-Software-Vision.md)
-- [Technical Architectures](getting-started-Technical-Architectures.md)
+- [Software Vision](getting-started-Software-Vision)
+- [Technical Architectures](getting-started-Technical-Architectures)
 
 ---
 
 ### 💻 Development Guide
 
-- [Database Schema](development-guide-Database-Schema.md)
-- [Coding Standards](development-guide-Django-HTMX-Coding-Standards.md)
-- [UI/UX Standards](development-guide-UI-UX-Standards.md)
+- [Database Schema](development-guide-Database-Schema)
+- [Coding Standards](development-guide-Django-HTMX-Coding-Standards)
+- [UI/UX Standards](development-guide-UI-UX-Standards)
 
 ---
 
 ### 📋 Project Planning
 
-- [User Story Map](project-planning-User-Story-Map.md)
-- [Requirement Specification](Requirement-Specification.md)
+- [User Story Map](project-planning-User-Story-Map)
+- [Requirement Specification](Requirement-Specification)
 
 ---
 
 ### 📄 Technical Documents
 
-- [Software Vision (Full)](software-vision.md)
-- [Technical Architectures (Full)](technical-architectures.md)
-- [Database Schema (Full)](database-schema.md)
-- [SRS Document](srs.md)
+- [Software Vision (Full)](software-vision)
+- [Technical Architectures (Full)](technical-architectures)
+- [Database Schema (Full)](database-schema)
+- [SRS Document](srs)
 
 ---
 

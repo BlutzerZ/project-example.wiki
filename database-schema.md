@@ -798,4 +798,4 @@ GROUP BY u.id;
 
 ---
 
-[← Back: Technical Architectures](technical-architectures.md) | [Next: SRS Document →](srs.md)
+[← Back: Technical Architectures](technical-architectures) | [Next: SRS Document →](srs)

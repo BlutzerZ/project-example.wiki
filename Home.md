@@ -32,30 +32,30 @@ Selamat datang di dokumentasi resmi **Bengkel Koding Web V2**!
 
 ### 🏁 Getting Started
 
-- [Software Vision](getting-started-Software-Vision.md) - Visi, misi, dan tujuan software
-- [Technical Architectures](getting-started-Technical-Architectures.md) - Arsitektur teknis sistem
+- [Software Vision](getting-started-Software-Vision) - Visi, misi, dan tujuan software
+- [Technical Architectures](getting-started-Technical-Architectures) - Arsitektur teknis sistem
 
 ### 💻 Development Guide
 
-- [Database Schema](development-guide-Database-Schema.md) - Struktur database dan relasi
-- [Next.js TypeScript Coding Standards](development-guide-Coding-Standards.md) - Panduan coding dan best practices
-- [UI/UX Standards](development-guide-UI-UX-Standards.md) - Standar desain dan user experience
+- [Database Schema](development-guide-Database-Schema) - Struktur database dan relasi
+- [Next.js TypeScript Coding Standards](development-guide-Coding-Standards) - Panduan coding dan best practices
+- [UI/UX Standards](development-guide-UI-UX-Standards) - Standar desain dan user experience
 
 ### 📋 Project Planning
 
-- [User Story Map](project-planning-User-Story-Map.md) - User stories dan flow sistem
-- [Requirement Specification](Requirement-Specification.md) - Spesifikasi kebutuhan sistem
+- [User Story Map](project-planning-User-Story-Map) - User stories dan flow sistem
+- [Requirement Specification](Requirement-Specification) - Spesifikasi kebutuhan sistem
 
 ### 📄 Technical Documents
 
-- [Software Vision](software-vision.md) - Dokumen visi lengkap
-- [Technical Architectures](technical-architectures.md) - Detail arsitektur sistem
-- [Database Schema](database-schema.md) - ERD dan skema database
-- [SRS - Software Requirement Specification](srs.md) - Spesifikasi kebutuhan lengkap
+- [Software Vision](software-vision) - Dokumen visi lengkap
+- [Technical Architectures](technical-architectures) - Detail arsitektur sistem
+- [Database Schema](database-schema) - ERD dan skema database
+- [SRS - Software Requirement Specification](srs) - Spesifikasi kebutuhan lengkap
 
 ### 🗂️ Wiki Structure
 
-- [Wiki Structure](Wiki-Structure.md) - Struktur dan panduan navigasi wiki
+- [Wiki Structure](Wiki-Structure) - Struktur dan panduan navigasi wiki
 
 ---
 
