@@ -53,10 +53,9 @@ Dokumentasi teknis detail untuk referensi mendalam.
 ### Untuk Developer yang Sudah Familiar:
 
 1. Gunakan sidebar untuk navigasi cepat ke bagian yang dibutuhkan
-2. Referensi [Database Schema](development-guide-Database-Schema) saat bekerja dengan data
-3. Ikuti [Coding Standards](development-guide-Django-HTMX-Coding-Standards) untuk konsistensi kode
-4. Gunakan [Error Handling Guide](development-guide-Error-Handling) untuk debugging
-5. Referensi [Deployment Guide](development-guide-Deployment) untuk deploy process
+2. Ikuti [Coding Standards](development-guide-Django-HTMX-Coding-Standards) untuk konsistensi kode
+3. Gunakan [Error Handling Guide](development-guide-Error-Handling) untuk debugging
+4. Referensi [Deployment Guide](development-guide-Deployment) untuk deploy process
 
 ### Untuk Product Manager / Stakeholder:
 
@@ -81,7 +80,6 @@ Gunakan relative links untuk navigasi antar dokumen:
 
 ```markdown
 [Lihat Arsitektur](technical-architectures)
-[Database Schema](development-guide-Database-Schema.md#user-table)
 ```
 
 ### Diagram

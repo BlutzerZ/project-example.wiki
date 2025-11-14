@@ -17,7 +17,6 @@
 ### 💻 Development Guide
 
 - [Installation](development-guide-Installation)
-- [Database Schema](development-guide-Database-Schema)
 - [Coding Standards](development-guide-Django-HTMX-Coding-Standards)
 - [UI/UX Standards](development-guide-UI-UX-Standards)
 - [Error Handling](development-guide-Error-Handling)
@@ -36,7 +35,6 @@
 
 - [Software Vision (Full)](software-vision)
 - [Technical Architectures (Full)](technical-architectures)
-- [Database Schema (Full)](database-schema)
 - [SRS Document](srs)
 
 ---
