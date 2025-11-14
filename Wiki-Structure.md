@@ -15,9 +15,12 @@ Dokumentasi untuk developer baru yang ingin memahami proyek secara cepat.
 
 Panduan teknis untuk developer yang akan berkontribusi dalam development.
 
+- `development-guide-Installation.md` - Panduan instalasi project (Bahasa Indonesia)
 - `development-guide-Database-Schema.md` - Penjelasan struktur database
 - `development-guide-Django-HTMX-Coding-Standards.md` - Coding standards dan conventions
 - `development-guide-UI-UX-Standards.md` - Standar design system
+- `development-guide-Error-Handling.md` - Debugging dan error handling (Bahasa Indonesia)
+- `development-guide-Deployment.md` - Deployment dengan CI/CD dan PM2 (Bahasa Indonesia)
 
 ### 3️⃣ **Project Planning** (Perencanaan Proyek)
 
@@ -44,13 +47,16 @@ Dokumentasi teknis detail untuk referensi mendalam.
 1. Mulai dengan [Home](Home) untuk overview proyek
 2. Baca [Software Vision](getting-started-Software-Vision) untuk memahami tujuan
 3. Pelajari [Technical Architectures](getting-started-Technical-Architectures)
-4. Setup environment mengikuti panduan di [Coding Standards](development-guide-Django-HTMX-Coding-Standards)
+4. Setup environment mengikuti [Installation Guide](development-guide-Installation)
+5. Pelajari [Coding Standards](development-guide-Django-HTMX-Coding-Standards)
 
 ### Untuk Developer yang Sudah Familiar:
 
 1. Gunakan sidebar untuk navigasi cepat ke bagian yang dibutuhkan
 2. Referensi [Database Schema](development-guide-Database-Schema) saat bekerja dengan data
 3. Ikuti [Coding Standards](development-guide-Django-HTMX-Coding-Standards) untuk konsistensi kode
+4. Gunakan [Error Handling Guide](development-guide-Error-Handling) untuk debugging
+5. Referensi [Deployment Guide](development-guide-Deployment) untuk deploy process
 
 ### Untuk Product Manager / Stakeholder:
 

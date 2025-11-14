@@ -37,10 +37,12 @@ Selamat datang di dokumentasi resmi **Bengkel Koding Web V2**!
 
 ### 💻 Development Guide
 
-<!-- - [Database Schema](development-guide-Database-Schema) - Struktur database dan relasi -->
-
-- [Next.js TypeScript Coding Standards](development-guide-Coding-Standards) - Panduan coding dan best practices
-- [UI/UX Standards](development-guide-UI-UX-Standards) - Standar desain dan user experience
+- [Installation Guide](development-guide-Installation) - 📦 Cara install dan setup project (Bahasa Indonesia)
+- [Database Schema](development-guide-Database-Schema) - 🗄️ Struktur database dan relasi
+- [Next.js TypeScript Coding Standards](development-guide-Django-HTMX-Coding-Standards) - 📝 Panduan coding dan best practices
+- [UI/UX Standards](development-guide-UI-UX-Standards) - 🎨 Standar desain dan user experience
+- [Error Handling & Debugging](development-guide-Error-Handling) - 🐛 Panduan debugging Next.js (Bahasa Indonesia)
+- [Deployment Guide](development-guide-Deployment) - 🚀 CI/CD dan PM2 deployment (Bahasa Indonesia)
 
 ### 📋 Project Planning
 
