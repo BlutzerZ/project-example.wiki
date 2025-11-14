@@ -49,13 +49,6 @@ Selamat datang di dokumentasi resmi **Bengkel Koding Web V2**!
 - [Requirement Specification](Requirement-Specification) - Spesifikasi kebutuhan sistem
 <!--
 
-### 📄 Technical Documents
-
-- [Software Vision](software-vision) - Dokumen visi lengkap
-- [Technical Architectures](technical-architectures) - Detail arsitektur sistem
-- [Database Schema](database-schema) - ERD dan skema database
-- [SRS - Software Requirement Specification](srs) - Spesifikasi kebutuhan lengkap -->
-
 ### 🗂️ Wiki Structure
 
 - [Wiki Structure](Wiki-Structure) - Struktur dan panduan navigasi wiki

@@ -5,12 +5,14 @@
 Dokumen ini berisi panduan coding standards dan best practices untuk proyek Bengkel Koding Web V2 yang dibangun dengan Next.js 14, TypeScript, dan Tailwind CSS.
 
 **Tujuan Dokumen**:
+
 - Menjaga konsistensi code di seluruh project
 - Memudahkan developer baru untuk onboarding
 - Meningkatkan code quality dan maintainability
 - Mengurangi bugs dengan best practices
 
 **Tech Stack Utama**:
+
 - **Next.js 14**: React framework dengan App Router
 - **TypeScript**: Type-safe JavaScript
 - **Tailwind CSS**: Utility-first CSS framework
@@ -50,11 +52,13 @@ bengkelkoding-web-v2/
 ```
 
 **Penjelasan Route Groups**:
+
 - `(auth)`: Routes untuk authentication, tidak tampil di URL
 - `(landing)`: Public pages yang bisa diakses semua user
 - `(dashboard)`: Protected pages yang require authentication
 
 **Mengapa Struktur Ini?**:
+
 - **Organized**: Grouping by concern, mudah find files
 - **Scalable**: Easy to add new features tanpa mess up structure
 - **Convention**: Follow Next.js best practices
@@ -66,41 +70,43 @@ bengkelkoding-web-v2/
 ### General Rules
 
 **Naming convention** yang konsisten penting untuk:
+
 - Mudah search dan find files
 - Understand file purpose dari nama
 - Avoid naming conflicts
 - Follow industry standards
 
-| File Type              | Convention                  | Example                           | Penjelasan |
-| ---------------------- | --------------------------- | --------------------------------- | ---------- |
-| **React Components**   | PascalCase                  | `UserProfile.tsx`                 | Nama class-like, capitalize setiap kata |
-| **Pages (App Router)** | kebab-case                  | `page.tsx`, `not-found.tsx`       | Next.js convention, lowercase dengan dash |
-| **API Modules**        | camelCase                   | `auth.ts`, `courses.ts`           | Start lowercase, capitalize kata berikutnya |
-| **Interfaces**         | PascalCase                  | `User.ts`, `Course.ts`            | Sama seperti component, represent types |
-| **Utilities**          | camelCase                   | `formatDate.ts`, `getRolePath.ts` | Function-like naming |
+| File Type              | Convention                  | Example                           | Penjelasan                                     |
+| ---------------------- | --------------------------- | --------------------------------- | ---------------------------------------------- |
+| **React Components**   | PascalCase                  | `UserProfile.tsx`                 | Nama class-like, capitalize setiap kata        |
+| **Pages (App Router)** | kebab-case                  | `page.tsx`, `not-found.tsx`       | Next.js convention, lowercase dengan dash      |
+| **API Modules**        | camelCase                   | `auth.ts`, `courses.ts`           | Start lowercase, capitalize kata berikutnya    |
+| **Interfaces**         | PascalCase                  | `User.ts`, `Course.ts`            | Sama seperti component, represent types        |
+| **Utilities**          | camelCase                   | `formatDate.ts`, `getRolePath.ts` | Function-like naming                           |
 | **Hooks**              | camelCase with `use` prefix | `useAuth.ts`, `useCourse.ts`      | React hook convention, always start with 'use' |
-| **Constants**          | UPPER_SNAKE_CASE            | `API_ENDPOINTS.ts`                | All caps dengan underscore, for constants |
+| **Constants**          | UPPER_SNAKE_CASE            | `API_ENDPOINTS.ts`                | All caps dengan underscore, for constants      |
 
 ### Examples
 
 ```typescript
 // ✅ Good - mengikuti convention
-app/component/general/Button.tsx      // Component: PascalCase
-app/api/auth.ts                       // API module: camelCase
-app/interface/User.ts                 // Interface: PascalCase
-app/lib/formatDate.ts                 // Utility: camelCase
-app/hooks/useAuth.ts                  // Hook: use + camelCase
-app/constants/API_ENDPOINTS.ts        // Constant: UPPER_SNAKE_CASE
+app / component / general / Button.tsx; // Component: PascalCase
+app / api / auth.ts; // API module: camelCase
+app / interface / User.ts; // Interface: PascalCase
+app / lib / formatDate.ts; // Utility: camelCase
+app / hooks / useAuth.ts; // Hook: use + camelCase
+app / constants / API_ENDPOINTS.ts; // Constant: UPPER_SNAKE_CASE
 
 // ❌ Bad - tidak konsisten
-app/component/general/button.tsx      // Should be Button.tsx
-app/api/Auth.ts                       // Should be auth.ts
-app/interface/user.ts                 // Should be User.ts
-app/lib/format-date.ts                // Should be formatDate.ts
-app/hooks/auth.ts                     // Should be useAuth.ts
+app / component / general / button.tsx; // Should be Button.tsx
+app / api / Auth.ts; // Should be auth.ts
+app / interface / user.ts; // Should be User.ts
+app / lib / format - date.ts; // Should be formatDate.ts
+app / hooks / auth.ts; // Should be useAuth.ts
 ```
 
 **Tips**:
+
 - Gunakan extension `.tsx` untuk files dengan JSX
 - Gunakan extension `.ts` untuk files tanpa JSX
 - Nama file harus descriptive, hindari abbreviations
@@ -148,17 +154,20 @@ type UserOrNull = User | null;
 type RequiredUser = Required<User>; // All properties required
 
 // ❌ Bad - Tidak konsisten
-type User = {  // Should use interface
+type User = {
+  // Should use interface
   id: number;
   name: string;
 };
 
-interface Status {  // Should use type (untuk union)
+interface Status {
+  // Should use type (untuk union)
   value: "active" | "inactive";
 }
 ```
 
 **Best Practices**:
+
 - Interface: Object shapes, dapat di-extend
 - Type: Unions, intersections, mapped types
 - Gunakan generic (`<T>`) untuk reusable types
@@ -183,14 +192,14 @@ export const fetchData = async <T>(url: string): Promise<T> => {
 };
 
 // Usage:
-const user = await fetchData<User>('/users/1');
-const courses = await fetchData<Course[]>('/courses');
+const user = await fetchData<User>("/users/1");
+const courses = await fetchData<Course[]>("/courses");
 
 // ✅ Good - Optional parameters dengan default
 export const createUser = (
   name: string,
   email: string,
-  role: string = "student"  // Default value
+  role: string = "student" // Default value
 ): User => {
   return { name, email, role };
 };
@@ -198,7 +207,7 @@ export const createUser = (
 // ❌ Bad - No return type (TypeScript infer, tapi not explicit)
 export const fetchUser = async (id: number) => {
   const response = await api.get(`/users/${id}`);
-  return response.data;  // Type unclear untuk reader
+  return response.data; // Type unclear untuk reader
 };
 
 // ❌ Bad - Any type (defeats purpose of TypeScript)
@@ -208,6 +217,7 @@ export const fetchUser = async (id: any): Promise<any> => {
 ```
 
 **Mengapa Penting**:
+
 - **Autocomplete**: IDE bisa suggest properties
 - **Error catching**: TypeScript catch errors sebelum runtime
 - **Documentation**: Type sebagai inline documentation
@@ -220,19 +230,19 @@ export const fetchUser = async (id: any): Promise<any> => {
 ```typescript
 // ✅ Good - Interface untuk component props
 interface ButtonProps {
-  label: string;                    // Required prop
-  onClick: () => void;              // Function prop
+  label: string; // Required prop
+  onClick: () => void; // Function prop
   variant?: "primary" | "secondary"; // Optional dengan union type
-  disabled?: boolean;               // Optional boolean
-  children?: React.ReactNode;       // Untuk child elements
-  className?: string;               // Additional styling
+  disabled?: boolean; // Optional boolean
+  children?: React.ReactNode; // Untuk child elements
+  className?: string; // Additional styling
 }
 
 // React.FC (Function Component) dengan typed props
 export const Button: React.FC<ButtonProps> = ({
   label,
   onClick,
-  variant = "primary",  // Default value
+  variant = "primary", // Default value
   disabled = false,
   className = "",
 }) => {
@@ -256,7 +266,7 @@ interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
 export const Input: React.FC<InputProps> = ({
   label,
   error,
-  ...rest  // Spread remaining HTML attributes
+  ...rest // Spread remaining HTML attributes
 }) => {
   return (
     <div>
@@ -275,12 +285,13 @@ export const Button = ({ label, onClick, variant, disabled }) => {
 
 // ❌ Bad - Using 'any' for props
 interface ButtonProps {
-  onClick: any;  // Should be () => void
-  data: any;     // Should have specific type
+  onClick: any; // Should be () => void
+  data: any; // Should have specific type
 }
 ```
 
 **Best Practices**:
+
 - Always define props interface
 - Use optional (`?`) untuk optional props
 - Provide default values dalam destructuring
@@ -311,13 +322,13 @@ import type { User } from "@/app/interface/User";
 // 3. Props interface
 interface UserCardProps {
   user: User;
-  onEdit?: (user: User) => void;  // Optional callback
+  onEdit?: (user: User) => void; // Optional callback
 }
 
 // 4. Component definition
 export const UserCard: React.FC<UserCardProps> = ({ user, onEdit }) => {
   // === COMPONENT BODY ===
-  
+
   // A. State declarations
   const [isEditing, setIsEditing] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
@@ -325,18 +336,18 @@ export const UserCard: React.FC<UserCardProps> = ({ user, onEdit }) => {
   // B. Effects (side effects, data fetching)
   useEffect(() => {
     // Fetch additional data, subscribe to events, etc
-    console.log('User card mounted');
-    
+    console.log("User card mounted");
+
     return () => {
       // Cleanup function
-      console.log('User card unmounted');
+      console.log("User card unmounted");
     };
   }, []); // Empty dependency = run once on mount
 
   // C. Event handlers
   const handleEdit = () => {
     setIsEditing(true);
-    onEdit?.(user);  // Optional chaining - call jika exist
+    onEdit?.(user); // Optional chaining - call jika exist
   };
 
   const handleSave = async () => {
@@ -345,7 +356,7 @@ export const UserCard: React.FC<UserCardProps> = ({ user, onEdit }) => {
       // Save logic here
       await saveUser(user);
     } catch (error) {
-      console.error('Failed to save', error);
+      console.error("Failed to save", error);
     } finally {
       setIsLoading(false);
     }
@@ -353,17 +364,17 @@ export const UserCard: React.FC<UserCardProps> = ({ user, onEdit }) => {
 
   // D. Render helpers (computed values, conditional logic)
   const displayName = user.name.toUpperCase();
-  const canEdit = user.role !== 'student';
+  const canEdit = user.role !== "student";
 
   // E. Return JSX
   return (
     <div className="user-card">
       <h3>{displayName}</h3>
       <p>{user.email}</p>
-      
+
       {canEdit && onEdit && (
         <button onClick={handleEdit} disabled={isLoading}>
-          {isLoading ? 'Saving...' : 'Edit'}
+          {isLoading ? "Saving..." : "Edit"}
         </button>
       )}
     </div>
@@ -372,6 +383,7 @@ export const UserCard: React.FC<UserCardProps> = ({ user, onEdit }) => {
 ```
 
 **Order of Elements** (penting untuk consistency):
+
 1. Directive (`'use client'` jika perlu)
 2. Imports
 3. Type definitions
@@ -379,6 +391,7 @@ export const UserCard: React.FC<UserCardProps> = ({ user, onEdit }) => {
 5. Inside component: State → Effects → Handlers → Helpers → JSX
 
 **Best Practices**:
+
 - One component per file (unless small related components)
 - Extract complex logic ke custom hooks
 - Keep components small (<200 lines)
@@ -411,24 +424,21 @@ export default async function CoursesPage() {
 
 // ✅ Good - Client Component (dengan 'use client')
 // app/component/CourseCard.tsx
-'use client';
+("use client");
 
-import { useState } from 'react';
+import { useState } from "react";
 
 export const CourseCard = ({ course }) => {
   // Client component untuk interactivity
   const [enrolled, setEnrolled] = useState(false);
-  
+
   const handleEnroll = () => {
     setEnrolled(true);
     // Call API to enroll
   };
 
   return (
-    <div 
-      className={enrolled ? 'enrolled' : ''}
-      onClick={handleEnroll}
-    >
+    <div className={enrolled ? "enrolled" : ""} onClick={handleEnroll}>
       <h3>{course.title}</h3>
       <p>{course.description}</p>
       {enrolled && <span>✓ Enrolled</span>}
@@ -438,6 +448,7 @@ export const CourseCard = ({ course }) => {
 ```
 
 **Kapan Gunakan Server Component**:
+
 - ✅ Fetch data dari database/API
 - ✅ Access backend resources (files, env variables)
 - ✅ Keep sensitive data di server (API keys)
@@ -445,6 +456,7 @@ export const CourseCard = ({ course }) => {
 - ✅ SEO-friendly pages (content rendered di server)
 
 **Kapan Gunakan Client Component**:
+
 - ✅ Use React hooks (useState, useEffect, useContext)
 - ✅ Event handlers (onClick, onChange, onSubmit)
 - ✅ Browser APIs (localStorage, window, document)
@@ -452,6 +464,7 @@ export const CourseCard = ({ course }) => {
 - ✅ Custom hooks
 
 **Tips**:
+
 - Default: Server Component (faster, better SEO)
 - Add `'use client'` only when needed
 - Nest Client Components inside Server Components OK
@@ -558,6 +571,7 @@ export const deleteCourse = async (id: number): Promise<void> => {
 ```
 
 **Best Practices**:
+
 - **One file per resource** (courses.ts, users.ts, auth.ts)
 - **JSDoc comments** untuk documentation
 - **Explicit return types** untuk type safety
@@ -566,6 +580,7 @@ export const deleteCourse = async (id: number): Promise<void> => {
 - **Consistent naming**: fetch, create, update, delete
 
 **Mengapa Centralized?**:
+
 - Single source of truth untuk API calls
 - Easy to mock untuk testing
 - Easy to add interceptors, retry logic
@@ -584,51 +599,51 @@ export const fetchUserData = async (userId: number): Promise<User> => {
     return response.data;
   } catch (error: any) {
     // Error bisa dari berbagai source
-    
+
     if (error.response) {
       // Server responded dengan error status (4xx, 5xx)
       const status = error.response.status;
-      const message = error.response.data?.meta?.message || 'Server error';
-      
+      const message = error.response.data?.meta?.message || "Server error";
+
       console.error(`API Error [${status}]:`, message);
-      
+
       // Handle specific status codes
       if (status === 401) {
         // Unauthorized - redirect ke login
         throw {
-          message: 'Session expired. Please login again.',
+          message: "Session expired. Please login again.",
           status: 401,
-          shouldRedirect: '/masuk'
+          shouldRedirect: "/masuk",
         };
       } else if (status === 404) {
         throw {
-          message: 'User not found.',
-          status: 404
+          message: "User not found.",
+          status: 404,
         };
       } else if (status === 500) {
         throw {
-          message: 'Server error. Please try again later.',
-          status: 500
+          message: "Server error. Please try again later.",
+          status: 500,
         };
       }
-      
+
       throw {
         message,
         status,
       };
     } else if (error.request) {
       // Request dibuat tapi no response (network issue)
-      console.error('Network Error:', error.request);
+      console.error("Network Error:", error.request);
       throw {
         message: "Network error. Please check your connection.",
-        status: 0
+        status: 0,
       };
     } else {
       // Something wrong saat setup request
-      console.error('Request Error:', error.message);
+      console.error("Request Error:", error.message);
       throw {
         message: "An unexpected error occurred.",
-        status: -1
+        status: -1,
       };
     }
   }
@@ -640,46 +655,46 @@ export const fetchUserDataWithRetry = async (
   maxRetries: number = 3
 ): Promise<User> => {
   let lastError: any;
-  
+
   for (let i = 0; i < maxRetries; i++) {
     try {
       return await fetchUserData(userId);
     } catch (error) {
       lastError = error;
-      
+
       // Don't retry for client errors (4xx)
       if (error.status >= 400 && error.status < 500) {
         throw error;
       }
-      
+
       // Wait before retry (exponential backoff)
       if (i < maxRetries - 1) {
         const delay = Math.pow(2, i) * 1000; // 1s, 2s, 4s
-        await new Promise(resolve => setTimeout(resolve, delay));
+        await new Promise((resolve) => setTimeout(resolve, delay));
       }
     }
   }
-  
+
   throw lastError;
 };
 
 // Usage dalam component
 const UserProfile = ({ userId }: { userId: number }) => {
   const [user, setUser] = useState<User | null>(null);
-  const [error, setError] = useState<string>('');
+  const [error, setError] = useState<string>("");
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     const loadUser = async () => {
       try {
         setLoading(true);
-        setError('');
-        
+        setError("");
+
         const userData = await fetchUserData(userId);
         setUser(userData);
       } catch (err: any) {
-        setError(err.message || 'Failed to load user');
-        
+        setError(err.message || "Failed to load user");
+
         // Handle redirect jika perlu
         if (err.shouldRedirect) {
           window.location.href = err.shouldRedirect;
@@ -701,11 +716,13 @@ const UserProfile = ({ userId }: { userId: number }) => {
 ```
 
 **Error Handling Levels**:
+
 1. **API Layer**: Catch dan transform errors
 2. **Component Layer**: Display errors ke user
 3. **Global Layer**: Handle uncaught errors (Error Boundary)
 
 **Best Practices**:
+
 - Always use try-catch untuk async operations
 - Log errors dengan context untuk debugging
 - Provide user-friendly error messages
@@ -727,14 +744,14 @@ Tailwind CSS adalah utility-first CSS framework. Compose styles dengan utility c
 <div className="
   /* Layout */
   flex items-center justify-between
-  
+
   /* Spacing */
   p-4 rounded-lg
-  
+
   /* Colors & Background */
   bg-white hover:bg-gray-50
   border border-gray-200
-  
+
   /* Effects */
   transition-colors duration-200
   shadow-sm hover:shadow-md
@@ -746,18 +763,18 @@ Tailwind CSS adalah utility-first CSS framework. Compose styles dengan utility c
   ">
     Title
   </h3>
-  
+
   <button className="
     /* Spacing */
     px-4 py-2
-    
+
     /* Colors */
     bg-blue-600 hover:bg-blue-700
     text-white font-medium
-    
+
     /* Shape */
     rounded-md
-    
+
     /* Effects */
     transition-colors
     disabled:opacity-50 disabled:cursor-not-allowed
@@ -778,16 +795,18 @@ Tailwind CSS adalah utility-first CSS framework. Compose styles dengan utility c
 ```
 
 **Grouping Order** (recommended):
+
 1. **Layout**: flex, grid, block, inline
 2. **Positioning**: relative, absolute, top, left
-3. **Sizing**: w-*, h-*, max-w-*
-4. **Spacing**: p-*, m-*, gap-*
-5. **Typography**: text-*, font-*, leading-*
-6. **Colors**: bg-*, text-*, border-*
-7. **Effects**: transition-*, shadow-*, opacity-*
-8. **States**: hover:*, focus:*, active:*
+3. **Sizing**: w-_, h-_, max-w-\*
+4. **Spacing**: p-_, m-_, gap-\*
+5. **Typography**: text-_, font-_, leading-\*
+6. **Colors**: bg-_, text-_, border-\*
+7. **Effects**: transition-_, shadow-_, opacity-\*
+8. **States**: hover:_, focus:_, active:\*
 
 **Tips**:
+
 - Break long className ke multiple lines
 - Use comments untuk separate groups (optional)
 - Consistent order di seluruh project
@@ -830,14 +849,14 @@ export const Button: React.FC<ButtonProps> = ({
   disabled
 }) => {
   const baseClasses = "px-4 py-2 rounded-md font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2";
-  
+
   const variantClasses = {
     primary: "bg-blue-600 hover:bg-blue-700 text-white focus:ring-blue-500",
     secondary: "bg-gray-200 hover:bg-gray-300 text-gray-900 focus:ring-gray-500",
     danger: "bg-red-600 hover:bg-red-700 text-white focus:ring-red-500",
     outline: "border-2 border-blue-600 text-blue-600 hover:bg-blue-50 focus:ring-blue-500",
   };
-  
+
   return (
     <button
       className={`${baseClasses} ${variantClasses[variant]} ${disabled ? 'opacity-50 cursor-not-allowed' : ''}`}
@@ -876,11 +895,13 @@ import clsx from 'clsx';
 ```
 
 **When to Extract**:
+
 - Pattern digunakan 3+ times → Extract ke constant
 - Pattern digunakan 5+ times → Create component
 - Complex conditional logic → Use clsx/classnames
 
 **Benefits**:
+
 - DRY principle - no duplication
 - Easier to update styles (single source)
 - Consistent styling across app
@@ -895,13 +916,13 @@ import clsx from 'clsx';
 <div className="
   /* Mobile (default, < 640px) */
   flex flex-col gap-2 p-4
-  
+
   /* Tablet (md: 768px) */
   md:flex-row md:gap-4 md:p-6
-  
+
   /* Desktop (lg: 1024px) */
   lg:gap-6 lg:p-8
-  
+
   /* Large Desktop (xl: 1280px) */
   xl:max-w-7xl xl:mx-auto
 ">
@@ -937,7 +958,7 @@ import clsx from 'clsx';
   <nav className="block md:hidden">
     Mobile Nav
   </nav>
-  
+
   {/* Desktop navigation */}
   <nav className="hidden md:block">
     Desktop Nav
@@ -946,6 +967,7 @@ import clsx from 'clsx';
 ```
 
 **Tailwind Breakpoints**:
+
 - `sm`: 640px (mobile landscape)
 - `md`: 768px (tablet)
 - `lg`: 1024px (desktop)
@@ -953,6 +975,7 @@ import clsx from 'clsx';
 - `2xl`: 1536px (extra large)
 
 **Best Practices**:
+
 - Design mobile-first
 - Test di berbagai screen sizes
 - Use Chrome DevTools responsive mode
@@ -984,7 +1007,7 @@ export function middleware(request: NextRequest) {
 
   // 2. Check authentication - harus ada token dan role
   if (!accessToken || !role) {
-    console.log('No credentials found, redirecting to login');
+    console.log("No credentials found, redirecting to login");
     return NextResponse.redirect(new URL("/masuk", request.url));
   }
 
@@ -998,20 +1021,20 @@ export function middleware(request: NextRequest) {
     // 4. Check token expiry
     const currentTime = Math.floor(Date.now() / 1000);
     if (payload.exp < currentTime) {
-      console.log('Token expired');
+      console.log("Token expired");
       throw new Error("Token expired");
     }
 
     // 5. Verify role matches payload
     if (payload.role !== role) {
-      console.log('Role mismatch');
+      console.log("Role mismatch");
       throw new Error("Role mismatch");
     }
 
     // 6. Check authorization - apakah role ini boleh akses path ini?
     const allowedPaths = getRoleAllowedPaths(role);
     const currentPath = request.nextUrl.pathname;
-    
+
     if (!isPathAllowed(currentPath, allowedPaths)) {
       console.log(`Role ${role} not authorized for ${currentPath}`);
       return NextResponse.redirect(new URL("/unauthorized", request.url));
@@ -1019,15 +1042,14 @@ export function middleware(request: NextRequest) {
 
     // 7. All checks passed - continue request
     return NextResponse.next();
-    
   } catch (error) {
     // Token invalid atau expired - clear cookies dan redirect
-    console.error('Authentication failed:', error);
-    
+    console.error("Authentication failed:", error);
+
     const response = NextResponse.redirect(new URL("/masuk", request.url));
-    response.cookies.delete('access_token');
-    response.cookies.delete('user_role');
-    
+    response.cookies.delete("access_token");
+    response.cookies.delete("user_role");
+
     return response;
   }
 }
@@ -1037,13 +1059,13 @@ export function middleware(request: NextRequest) {
  */
 function getRoleAllowedPaths(role: string): string[] {
   const pathMap: Record<string, string[]> = {
-    student: ['/dashboard/student'],
-    asisten: ['/dashboard/asisten'],
-    dosen: ['/dashboard/dosen'],
-    admin: ['/dashboard/admin'],
-    superadmin: ['/dashboard/superadmin'],
+    student: ["/dashboard/student"],
+    asisten: ["/dashboard/asisten"],
+    dosen: ["/dashboard/dosen"],
+    admin: ["/dashboard/admin"],
+    superadmin: ["/dashboard/superadmin"],
   };
-  
+
   return pathMap[role] || [];
 }
 
@@ -1051,21 +1073,20 @@ function getRoleAllowedPaths(role: string): string[] {
  * Check apakah path diizinkan untuk role
  */
 function isPathAllowed(path: string, allowedPaths: string[]): boolean {
-  return allowedPaths.some(allowedPath => 
-    path.startsWith(allowedPath)
-  );
+  return allowedPaths.some((allowedPath) => path.startsWith(allowedPath));
 }
 
 // Configure which routes middleware applies to
 export const config = {
   matcher: [
-    '/dashboard/:path*',  // All dashboard routes
+    "/dashboard/:path*", // All dashboard routes
     // Add more protected routes here
   ],
 };
 ```
 
 **Flow Authentication**:
+
 1. User login → Server return JWT + role
 2. JWT disimpan di HTTP-only cookie (secure)
 3. Every request ke protected route → Middleware check token
@@ -1073,6 +1094,7 @@ export const config = {
 5. Token invalid/expired → Redirect to login
 
 **Best Practices**:
+
 - Use HTTP-only cookies (prevent XSS)
 - Always validate token expiry
 - Check both authentication (valid user) dan authorization (allowed access)
@@ -1080,6 +1102,7 @@ export const config = {
 - Use secure cookies di production (HTTPS only)
 
 **Security Notes**:
+
 - Never store sensitive data di localStorage (vulnerable to XSS)
 - JWT should have expiration (biasanya 1-24 hours)
 - Refresh token strategy untuk long-lived sessions
@@ -1104,7 +1127,7 @@ describe("Button Component", () => {
   // Test 1: Rendering
   it("renders with correct label", () => {
     render(<Button label="Click me" onClick={() => {}} />);
-    
+
     // Check if button dengan text "Click me" ada di document
     expect(screen.getByText("Click me")).toBeInTheDocument();
   });
@@ -1113,12 +1136,12 @@ describe("Button Component", () => {
   it("calls onClick when clicked", () => {
     // Mock function untuk track calls
     const handleClick = jest.fn();
-    
+
     render(<Button label="Click me" onClick={handleClick} />);
 
     // Simulate user click
     fireEvent.click(screen.getByText("Click me"));
-    
+
     // Verify function dipanggil 1 kali
     expect(handleClick).toHaveBeenCalledTimes(1);
   });
@@ -1126,12 +1149,12 @@ describe("Button Component", () => {
   // Test 3: Different states
   it("is disabled when disabled prop is true", () => {
     render(<Button label="Click me" onClick={() => {}} disabled />);
-    
+
     const button = screen.getByText("Click me");
-    
+
     // Verify button disabled
     expect(button).toBeDisabled();
-    
+
     // Verify button tidak bisa di-click
     fireEvent.click(button);
     // onClick should not be called
@@ -1140,9 +1163,9 @@ describe("Button Component", () => {
   // Test 4: Different variants
   it("applies correct styles for primary variant", () => {
     render(<Button label="Primary" onClick={() => {}} variant="primary" />);
-    
+
     const button = screen.getByText("Primary");
-    
+
     // Check if has correct class
     expect(button).toHaveClass("bg-blue-600");
   });
@@ -1150,13 +1173,14 @@ describe("Button Component", () => {
   // Test 5: Loading state
   it("shows loading text when loading", () => {
     render(<Button label="Submit" onClick={() => {}} loading />);
-    
+
     expect(screen.getByText("Loading...")).toBeInTheDocument();
   });
 });
 ```
 
 **Testing Best Practices**:
+
 - **Test behavior**, bukan implementation
 - Use `screen.getByRole` over `getByTestId` (more semantic)
 - Test user interactions (click, type, submit)
@@ -1165,6 +1189,7 @@ describe("Button Component", () => {
 - Keep tests simple dan focused (one concept per test)
 
 **What to Test**:
+
 - ✅ User interactions work
 - ✅ Conditional rendering (show/hide based on state)
 - ✅ Props affect behavior correctly
@@ -1195,9 +1220,9 @@ describe("Courses API", () => {
         { id: 1, title: "Course 1" },
         { id: 2, title: "Course 2" },
       ];
-      
+
       (createRequest as jest.Mock).mockResolvedValue({
-        data: mockCourses
+        data: mockCourses,
       });
 
       // Call function
@@ -1222,9 +1247,9 @@ describe("Courses API", () => {
     it("creates course successfully", async () => {
       const newCourse = { title: "New Course", description: "Description" };
       const mockResponse = { id: 3, ...newCourse };
-      
+
       (createPostRequest as jest.Mock).mockResolvedValue({
-        data: mockResponse
+        data: mockResponse,
       });
 
       const result = await createCourse(newCourse);
@@ -1240,6 +1265,7 @@ describe("Courses API", () => {
 ```
 
 **Running Tests**:
+
 ```bash
 # Run all tests
 bun test
@@ -1265,9 +1291,9 @@ bun test Button.test.tsx
 **useState** untuk state yang hanya dibutuhkan dalam satu component.
 
 ```typescript
-'use client';
+"use client";
 
-import { useState } from 'react';
+import { useState } from "react";
 
 export const Counter = () => {
   // Declare state dengan initial value
@@ -1277,17 +1303,17 @@ export const Counter = () => {
   // Update state dengan setter function
   const increment = () => {
     setCount(count + 1);
-    
+
     // Atau dengan functional update (recommended untuk based on previous)
-    setCount(prevCount => prevCount + 1);
+    setCount((prevCount) => prevCount + 1);
   };
 
   const decrement = () => {
-    setCount(prevCount => prevCount - 1);
+    setCount((prevCount) => prevCount - 1);
   };
 
   const toggle = () => {
-    setIsActive(prevActive => !prevActive);
+    setIsActive((prevActive) => !prevActive);
   };
 
   return (
@@ -1295,9 +1321,9 @@ export const Counter = () => {
       <h2>Count: {count}</h2>
       <button onClick={increment}>+</button>
       <button onClick={decrement}>-</button>
-      
+
       <div>
-        Status: {isActive ? 'Active' : 'Inactive'}
+        Status: {isActive ? "Active" : "Inactive"}
         <button onClick={toggle}>Toggle</button>
       </div>
     </div>
@@ -1306,12 +1332,14 @@ export const Counter = () => {
 ```
 
 **Kapan Gunakan useState**:
+
 - ✅ Form inputs (controlled components)
 - ✅ UI state (modal open/close, tab active)
 - ✅ Local data yang tidak perlu shared
 - ✅ Toggle states (show/hide, enabled/disabled)
 
 **Best Practices**:
+
 - Use functional updates jika based on previous state
 - Don't mutate state directly (always use setter)
 - Initialize dengan correct type
@@ -1322,14 +1350,14 @@ export const Counter = () => {
 **useEffect** untuk side effects (data fetching, subscriptions, DOM manipulation).
 
 ```typescript
-'use client';
+"use client";
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect } from "react";
 
 export const UserProfile = ({ userId }: { userId: number }) => {
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string>('');
+  const [error, setError] = useState<string>("");
 
   // Effect runs setelah component render
   useEffect(() => {
@@ -1337,14 +1365,14 @@ export const UserProfile = ({ userId }: { userId: number }) => {
     const fetchUser = async () => {
       try {
         setLoading(true);
-        setError('');
-        
+        setError("");
+
         const response = await fetch(`/api/users/${userId}`);
         const data = await response.json();
-        
+
         setUser(data);
       } catch (err) {
-        setError('Failed to load user');
+        setError("Failed to load user");
       } finally {
         setLoading(false);
       }
@@ -1356,12 +1384,12 @@ export const UserProfile = ({ userId }: { userId: number }) => {
   // Cleanup function (optional)
   useEffect(() => {
     // Setup: Subscribe ke event
-    const handleResize = () => console.log('Window resized');
-    window.addEventListener('resize', handleResize);
+    const handleResize = () => console.log("Window resized");
+    window.addEventListener("resize", handleResize);
 
     // Cleanup: Unsubscribe saat unmount
     return () => {
-      window.removeEventListener('resize', handleResize);
+      window.removeEventListener("resize", handleResize);
     };
   }, []); // Empty array = run once on mount
 
@@ -1374,11 +1402,13 @@ export const UserProfile = ({ userId }: { userId: number }) => {
 ```
 
 **Dependency Array**:
+
 - `[]` - Run once on mount (component load pertama kali)
 - `[dep1, dep2]` - Run on mount dan when dependencies berubah
 - No array - Run after every render (rarely needed, bisa cause infinite loop)
 
 **Kapan Gunakan useEffect**:
+
 - ✅ Data fetching
 - ✅ Subscriptions (WebSocket, event listeners)
 - ✅ DOM manipulation
@@ -1392,9 +1422,9 @@ export const UserProfile = ({ userId }: { userId: number }) => {
 ```typescript
 // 1. Create Context
 // app/context/AuthContext.tsx
-'use client';
+"use client";
 
-import { createContext, useContext, useState, ReactNode } from 'react';
+import { createContext, useContext, useState, ReactNode } from "react";
 
 interface User {
   id: number;
@@ -1433,33 +1463,27 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     logout,
   };
 
-  return (
-    <AuthContext.Provider value={value}>
-      {children}
-    </AuthContext.Provider>
-  );
+  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 };
 
 // Custom hook untuk consume context
 export const useAuth = () => {
   const context = useContext(AuthContext);
   if (context === undefined) {
-    throw new Error('useAuth must be used within AuthProvider');
+    throw new Error("useAuth must be used within AuthProvider");
   }
   return context;
 };
 
 // 2. Wrap app dengan Provider
 // app/layout.tsx
-import { AuthProvider } from './context/AuthContext';
+import { AuthProvider } from "./context/AuthContext";
 
 export default function RootLayout({ children }) {
   return (
     <html>
       <body>
-        <AuthProvider>
-          {children}
-        </AuthProvider>
+        <AuthProvider>{children}</AuthProvider>
       </body>
     </html>
   );
@@ -1467,9 +1491,9 @@ export default function RootLayout({ children }) {
 
 // 3. Use context dalam any component
 // app/component/UserMenu.tsx
-'use client';
+("use client");
 
-import { useAuth } from '@/app/context/AuthContext';
+import { useAuth } from "@/app/context/AuthContext";
 
 export const UserMenu = () => {
   const { user, isAuthenticated, logout } = useAuth();
@@ -1488,6 +1512,7 @@ export const UserMenu = () => {
 ```
 
 **Kapan Gunakan useContext**:
+
 - ✅ Theme (dark/light mode)
 - ✅ Authentication state
 - ✅ User preferences
@@ -1502,9 +1527,9 @@ export const UserMenu = () => {
 
 ```typescript
 // app/hooks/useFetch.ts
-'use client';
+"use client";
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect } from "react";
 
 interface UseFetchResult<T> {
   data: T | null;
@@ -1516,7 +1541,7 @@ interface UseFetchResult<T> {
 /**
  * Custom hook untuk data fetching dengan loading dan error states
  */
-export const useFetch = <T,>(url: string): UseFetchResult<T> => {
+export const useFetch = <T>(url: string): UseFetchResult<T> => {
   const [data, setData] = useState<T | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -1536,7 +1561,7 @@ export const useFetch = <T,>(url: string): UseFetchResult<T> => {
         const result = await response.json();
         setData(result);
       } catch (err) {
-        setError(err instanceof Error ? err.message : 'An error occurred');
+        setError(err instanceof Error ? err.message : "An error occurred");
       } finally {
         setLoading(false);
       }
@@ -1546,7 +1571,7 @@ export const useFetch = <T,>(url: string): UseFetchResult<T> => {
   }, [url, refetchTrigger]);
 
   const refetch = () => {
-    setRefetchTrigger(prev => prev + 1);
+    setRefetchTrigger((prev) => prev + 1);
   };
 
   return { data, loading, error, refetch };
@@ -1554,7 +1579,12 @@ export const useFetch = <T,>(url: string): UseFetchResult<T> => {
 
 // Usage
 export const CourseList = () => {
-  const { data: courses, loading, error, refetch } = useFetch<Course[]>('/api/courses');
+  const {
+    data: courses,
+    loading,
+    error,
+    refetch,
+  } = useFetch<Course[]>("/api/courses");
 
   if (loading) return <div>Loading...</div>;
   if (error) return <div>Error: {error}</div>;
@@ -1562,7 +1592,7 @@ export const CourseList = () => {
   return (
     <div>
       <button onClick={refetch}>Refresh</button>
-      {courses?.map(course => (
+      {courses?.map((course) => (
         <div key={course.id}>{course.title}</div>
       ))}
     </div>
@@ -1571,6 +1601,7 @@ export const CourseList = () => {
 ```
 
 **Custom Hook Examples**:
+
 ```typescript
 // useLocalStorage - sync state dengan localStorage
 const useLocalStorage = (key: string, initialValue: any) => {
@@ -1608,8 +1639,8 @@ const useWindowSize = () => {
     };
 
     handleResize();
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
   }, []);
 
   return size;
@@ -1617,12 +1648,14 @@ const useWindowSize = () => {
 ```
 
 **Custom Hook Benefits**:
+
 - ✅ Reusable logic across components
 - ✅ Cleaner component code
 - ✅ Easier testing (test hook independently)
 - ✅ Share stateful logic tanpa HOC atau render props
 
 **Best Practices**:
+
 - Name starts dengan "use" (React convention)
 - Return array untuk positional values `[value, setValue]`
 - Return object untuk named values `{ data, loading, error }`
@@ -1666,6 +1699,7 @@ bun run format
 ```
 
 **Development Scripts** (dari package.json):
+
 - `dev`: Start dev server dengan hot reload
 - `build`: Build production-ready app
 - `start`: Serve production build
@@ -1719,10 +1753,12 @@ NODE_ENV=production
 ```
 
 **Environment Variable Naming**:
+
 - `NEXT_PUBLIC_*`: Exposed ke browser (client-side accessible)
 - Tanpa prefix: Server-only (tidak exposed ke browser)
 
 **Security Notes**:
+
 - ⚠️ **Never commit** `.env.local` ke Git
 - ✅ Commit `.env.local.example` as template
 - ✅ Store secrets di secure location (1Password, AWS Secrets Manager)
@@ -1781,6 +1817,7 @@ git branch -d feature/user-profile
 ```
 
 **Commit Message Convention** (Conventional Commits):
+
 - `feat:` New feature
 - `fix:` Bug fix
 - `docs:` Documentation changes
@@ -1790,6 +1827,7 @@ git branch -d feature/user-profile
 - `chore:` Maintenance tasks
 
 **Example**:
+
 ```bash
 feat: add course enrollment feature
 fix: resolve image upload bug in course form
@@ -1803,6 +1841,7 @@ test: add unit tests for Button component
 **Tools untuk maintain code quality**:
 
 1. **ESLint** - Linting (find code issues)
+
 ```bash
 # Run linter
 bun lint
@@ -1812,12 +1851,14 @@ bun lint --fix
 ```
 
 2. **TypeScript** - Type checking
+
 ```bash
 # Check types without build
 bun run type-check
 ```
 
 3. **Prettier** - Code formatting (jika installed)
+
 ```bash
 # Format all files
 bun run format
@@ -1827,6 +1868,7 @@ bun run format:check
 ```
 
 4. **Husky** - Git hooks (run checks sebelum commit)
+
 ```bash
 # Pre-commit hook runs automatically:
 # - Lint staged files
@@ -1837,6 +1879,7 @@ bun run format:check
 **IDE Setup** (VS Code recommended):
 
 Install extensions:
+
 - ESLint
 - Prettier
 - TypeScript and JavaScript Language Features
@@ -1844,6 +1887,7 @@ Install extensions:
 - Path Intellisense
 
 Settings (`.vscode/settings.json`):
+
 ```json
 {
   "editor.formatOnSave": true,
